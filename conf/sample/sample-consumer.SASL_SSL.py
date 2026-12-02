@@ -10,7 +10,7 @@ TOPIC = os.environ.get('TOPIC', 'marketplace.dwh.application')
 conf = {
     'bootstrap.servers': os.environ['KAFKA_BOOTSTRAP_SERVERS'],
     'security.protocol': 'SASL_SSL',
-    'sasl.mechanism': 'SCRAM-SHA-512',
+    'sasl.mechanism': os.environ['SASL_MECHANISM'],
     'sasl.username': os.environ['SASL_USERNAME'],
     'sasl.password': os.environ['SASL_PASSWORD'],
     'ssl.ca.location': os.environ.get('SSL_CA_LOCATION', 'truststore.cer.pem'),
