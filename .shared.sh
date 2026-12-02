@@ -97,8 +97,9 @@ function JSON_compact(){
 	# For JSON compact options good playground of options: https://j-brooke.github.io/FracturedJson/
 	#
 	# 3) Introduced our script for redability! That is based on fracjson format, but extended!
+	# Script itself lives in ~/bin (Hubbitus/shell.scripts) as `json-format-redability`
 	JQ_OPTIONS=-c JQ \
-		| utils/json-format-redability.py | pygmentize -O style=${PYGMENTIZE_STYLE-paraiso-dark}
+		| json-format-redability | pygmentize -O style=${PYGMENTIZE_STYLE-paraiso-dark}
 
 #		| while read -r _json; do fracjson <( echo "${_json}" ) --MaxTotalLineLength $(tput cols) --MaxInlineComplexity 7 --MaxCompactArrayComplexity 7 | pygmentize -O style=${PYGMENTIZE_STYLE-friendly}; done
 #		| while read -r _json; do compact-json <( echo "${_json}" ) --max-inline-length $(tput cols) --max-compact-list-complexity 7 --no-ensure-ascii | pygmentize -O style=${PYGMENTIZE_STYLE-friendly}; done
